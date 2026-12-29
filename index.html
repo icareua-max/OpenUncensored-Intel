@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenUncensored для Intel Mac (x86_64)</title>
+<style>
+  :root { --bg:#0d0f14; --card:#161a22; --fg:#e9edf5; --muted:#9aa4b8; --accent:#ff8a3d; --line:#262c38; --good:#6ee7a8; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { padding:28px 20px; border-bottom:1px solid var(--line); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  .brand { font-weight:800; font-size:22px; letter-spacing:.5px }
+  .brand span { color:var(--accent) }
+  .hero { padding:64px 20px 42px; text-align:center; }
+  .hero h1 { font-size:clamp(32px,6vw,56px); line-height:1.1; margin:0 0 18px }
+  .hero p { color:var(--muted); font-size:19px; max-width:700px; margin:0 auto 30px }
+  .btn { display:inline-block; padding:14px 24px; margin:6px; border-radius:10px; text-decoration:none; font-weight:700; background:var(--accent); color:#1b0d04 }
+  .btn.ghost { background:transparent; color:var(--fg); border:1px solid var(--line) }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; padding:0 20px 46px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px }
+  .card h3 { margin:0 0 8px; font-size:18px }
+  .card p { color:var(--muted); margin:0 }
+  .badge { display:inline-block; background:#2a1c11; color:var(--accent); border:1px solid #5a3a21; border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:14px }
+  section { padding:14px 20px 54px; }
+  h2 { font-size:28px; margin:0 0 16px }
+  table { width:100%; border-collapse:collapse; margin:10px 0 20px }
+  th,td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { color:var(--accent) }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:auto; color:#d6e2ff }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace }
+  a { color:var(--accent) }
+  .praise { font-size:18px; color:#dfe7f7 }
+  footer { border-top:1px solid var(--line); padding:26px 20px; color:var(--muted); text-align:center }
+  .ok { color:var(--good) }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">OpenUncensored <span>Intel</span></div></div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge">Intel Mac · macOS 13+ · x86_64 · без Rosetta</div>
+    <h1>OpenUncensored 0.1.81<br>для Intel Mac</h1>
+    <p>Чат и кодинг-агент на нецензурированных моделях. Официальная сборка требует Apple Silicon (M1 и новее) — эта работает на Intel: код приложения взят из официального релиза без изменений, а бинарники заменены на официальные x86_64-версии.</p>
+    <a class="btn" href="https://github.com/icareua-max/OpenUncensored-Intel/releases/latest/download/OpenUncensored-0.1.81-mac-x64.zip">Скачать для macOS Intel (263 МБ)</a>
+    <a class="btn ghost" href="https://github.com/icareua-max/OpenUncensored-Intel/releases/latest">Релиз на GitHub</a>
+    <p style="margin:22px 0 0;font-size:15px">Установка одной командой в Терминале:</p>
+    <pre style="max-width:760px;margin:10px auto 0;text-align:left"><code>curl -fsSL https://raw.githubusercontent.com/icareua-max/OpenUncensored-Intel/main/install.sh | sh</code></pre>
+  </div>
+</div>
+
+<div class="wrap grid">
+  <div class="card"><h3>Приложение 0.1.81</h3><p>Официальный <code>app.asar</code> из релиза v0.1.81, JS не изменён. Чат, агент, картинки, настройки, модели с рейтингом.</p></div>
+  <div class="card"><h3>Electron 45.0.0 x64</h3><p>Официальные x86_64-бинарники Electron: главный процесс, helper-процессы, движок. Все 43 Mach-O в бандле — x86_64.</p></div>
+  <div class="card"><h3>Codex CLI 0.163.0 x64</h3><p>Официальный пакет <code>@openai/codex@0.163.0-darwin-x64</code> из npm. Агент читает и правит файлы, запускает команды.</p></div>
+</div>
+
+<section class="wrap">
+  <h2>Что это за приложение</h2>
+  <p class="praise">OpenUncensored — это «OpenRouter для нецензурированных моделей»: один OpenAI-совместимый API с DeepSeek V4.1 Flash 1214 Uncensored, Kimi K3.1 Pro Uncensored, GLM 5.3 Flash Uncensored, Qwen4 35B Uncensored и десятками других. Десктоп-клиент даёт чат и агента в одном окне: задаёшь вопрос — отвечает; даёшь задачу — читает, правит и запускает код. Ключ покупается прямо в приложении или вставляется готовый, хранится в связке ключей macOS. Модели считаются в облаке — нужен интернет.</p>
+</section>
+
+<section class="wrap">
+  <h2>Что внутри и насколько это честно</h2>
+  <table>
+    <tr><th>Компонент</th><th>Источник</th><th>Версия</th></tr>
+    <tr><td>Код приложения (<code>app.asar</code>)</td><td>официальный релиз <code>OpenUncensored-0.1.81-mac-arm64.zip</code></td><td>0.1.81, не изменён</td></tr>
+    <tr><td>Electron</td><td>официальный <code>electron-v45.0.0-darwin-x64.zip</code></td><td>45.0.0</td></tr>
+    <tr><td>Codex CLI</td><td>npm <code>@openai/codex@0.163.0-darwin-x64</code></td><td>0.163.0</td></tr>
+  </table>
+  <p>Из arm64-архива взят только код приложения, а arm64-бинарники заменены на официальные x86_64 того же версионного набора. Собрано electron-builder 26.18.0, подпись ad-hoc (как у официальной сборки).</p>
+  <table>
+    <tr><th>Файл</th><th>SHA-256</th></tr>
+    <tr><td><code>OpenUncensored-0.1.81-mac-x64.zip</code></td><td><code>3bfe6bc0964663693dc19203617448a24ef33bae9b499d1b659bdb152c85cdcf</code></td></tr>
+    <tr><td>официальный <code>…-mac-arm64.zip</code></td><td><code>9c1948f2b41bdc5591f71df26ef248f5896dffe977ef29d0119c3f280224dd92</code></td></tr>
+    <tr><td><code>electron-v45.0.0-darwin-x64.zip</code></td><td><code>7877c282e74a52f8d87949536a25735cf9982de1265b544c9cd258dd14eff4de</code></td></tr>
+  </table>
+</section>
+
+<section class="wrap">
+  <h2>Проверено на реальной машине</h2>
+  <p><span class="ok">✅</span> MacBook Pro 15&quot; (Intel i9-8950HK, 32 ГБ, macOS 15.6): приложение запускается, окно и настройки открываются, показана версия v0.1.81, список моделей загружается с живого API, Codex CLI x64 отвечает <code>codex-cli 0.163.0</code>, подпись бандла валидна.</p>
+</section>
+
+<section class="wrap">
+  <h2>Обновления</h2>
+  <p>Встроенное «Check for updates» в Intel-сборке ничего не скачивает: у OpenUncensored нет x64-релизов, поэтому arm64-обновление не затрёт эту сборку. Новые Intel-версии публикуются в <a href="https://github.com/icareua-max/OpenUncensored-Intel/releases">релизах этого репозитория</a>; обновление — повторный запуск <code>install.sh</code>.</p>
+</section>
+
+<footer>
+  <p>OpenUncensored Desktop — MIT, © 2026 PrimeFlops, Inc. · <a href="https://openuncensored.com">openuncensored.com</a> · <a href="https://github.com/OpenUncensored/desktop">OpenUncensored/desktop</a><br>
+  Неофициальная сборка сообщества для Intel Mac; не связана с OpenUncensored.</p>
+</footer>
+</body>
+</html>
