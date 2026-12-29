@@ -39,7 +39,7 @@ function run(argv) {
 }' "$release") || die "could not read the release."
 [ -n "$fields" ] || die "the latest release has no Intel Mac download."
 set -- $fields
-version=$1
+version=${1%-intel}
 url=$2
 sha=${3:-}
 [ -n "$sha" ] || die "the release lists no checksum for the Intel download."
